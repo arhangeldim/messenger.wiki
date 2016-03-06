@@ -143,8 +143,19 @@ Changes to be committed:
     
 [Хелп](https://help.github.com/articles/using-pull-requests/) 
 
-В интерфейсе github в вашем репозитории раздел branches, далее выбрать нужную ветку и нажать Open [скрин](https://www.dropbox.com/s/vowip78gjiu5de2/github_pullrequest.png?dl=0)
-    
-Добавьте меня в созданный pull request, чтобы я смог оставлять комментарии. Все, что потребуется поправить, нужно будет править в этой ветке, после push изменения автоматически попадут в pullRequest.
+В интерфейсе github в вашем репозитории раздел branches:
 
-После
+![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/common_repo_view.png)
+
+далее выбрать ветку с задачей и открыть pull-request:
+
+![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/create_pull_req_1.png)
+
+Теперь вы перешли в мой репозиторий и готовы создать реквест в основной репозиторий. Проверьте, что создаете реквест в ветку arhangeldim/messenger::master из своей ветки с задачей (В примере Okriw/messenger::Okriw-authorization)
+
+![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/pull_request.png)
+
+Когда реквест будет создан, то ваш код отправится на сборку автоматически. Сервис [непрерывной интеграции](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%B0%D1%8F_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F) постарается скомпилировать ваш код, проверит форматирование и запустит тесты. Если что-то не выполнится, то билд упадет, а вы увидите ошибку с описанием. Это значит, что ваш код не работает и его надо поправить. Исправляйте ваш код и отправляйте изменения снова, пока не пройдут все тесты. Только после этого мы проводим код-ревью.
+    
+Добавьте меня в созданный pull request, чтобы я смог оставлять комментарии.
+
