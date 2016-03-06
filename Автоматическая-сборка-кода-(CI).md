@@ -44,4 +44,6 @@ Preferences->Plugins
 
 ![alt tag](https://raw.githubusercontent.com/arhangeldim/messenger/master/wiki/plugin_run.png)
 
-Во вкладке плагина есть описание ошибок, а сам редактор кода подчеркивает красным место ошибки.
+Во вкладке плагина есть описание ошибок, а сам редактор кода подчеркивает красным место ошибки. То же самое можно сделать из консоли, запустив
+
+    $ mvn checkstyle:checkstyle
