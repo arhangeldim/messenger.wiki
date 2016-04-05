@@ -162,6 +162,35 @@ public interface Protocol {
 }
 ```
 
+Материалы по сериализации
+
+http://habrahabr.ru/post/60317/
+http://skipy.ru/technics/serialization.html
+http://www.codeproject.com/Tips/991180/Java-Sockets-and-Serialization
+
+Сериализация через сокет выглядит очень просто, достаточно обернуть stream
+
+```java
+socket = new Socket(InetAddress.getLocalHost(), portNumber);
+
+// Обернем стримы и получим стримы для чтения и записи объектов
+ObjectInputStream ois = new ObjectInputStream(socket.getInputStream());
+ObjectOutputStream oos = new ObjectOutputStream(socket1.getOutputStream());
+
+Message msg = new LoginMessage();
+
+// На одной стороне пишем
+oos.writeObject(msg);
+oos.flush();
+
+
+// С другой стороны читаем
+// Класс Message должен implements Serializable
+Message msg = (Message) ois.readObject();
+
+
+```
+
 ## Архитектура сервиса
 
 На стороне сервера можно выделить следующие сущности - 
