@@ -30,24 +30,27 @@ public abstract class Message implements Serializable {
 
 // Список кодов сообщений
 public enum Type {
-    MSG_LOGIN,
-    MSG_TEXT,
-    MSG_PASS,
-    MSG_HELP,
-    MSG_INFO,
-    MSG_CHAT_LIST,
-    MSG_CHAT_CREATE,
-    MSG_CHAT_HIST
+// Сообщения от клиента к серверу
+    MSG_LOGIN, // в ответ MSG_STATUS
+    MSG_TEXT, // в ответ MSG_STATUS
+    MSG_INFO, // в ответ MSG_INFO_RESULT
+    MSG_CHAT_LIST, // в ответ MSG_CHAT_LIST_RESULT,
+    MSG_CHAT_CREATE, // в ответ MSG_STATUS
+    MSG_CHAT_HIST, // в ответ MSG_CHAT_HIST_RESULT,
+
+// Сообщения от сервера клиенту
+    MSG_STATUS,
+    MSG_CHAT_LIST_RESULT,
+    MSG_CHAT_HIST_RESULT,
+    MSG_INFO_RESULT
 }
 
 ```
 У каждой команды со стороны клиента есть текстовое название (для консольного интерфейса)
 
-### MSG_HELP
-
 > /help
 
-показать список команд и общий хэлп по месседжеру
+показать список команд и общий хэлп по месседжеру. Реализуется полностью на клиенте
 
 ### MSG_LOGIN
 > /login <логин_пользователя> <пароль>
@@ -56,12 +59,6 @@ public enum Type {
 
 залогиниться (если логин не указан, то авторизоваться). В случае успеха приходит вся инфа о пользователе
 
-### MSG_PASS
-> /pass \<old_pass\> \<new_pass\>
-
-> /pass qwerty 123qaz
-
-сменить пароль (только для залогиненных пользователей)
 
 ### MSG_INFO
 > /info \[id\]
@@ -272,10 +269,6 @@ Code Style Guide
 - читаемость кода и его оформление
 
 # График сдачи
-
-//максимум = 30 баллов
-//Срок сдачи 20-00 25 апреля
-//После -50%
 
 Задание разбиваем на 2 части - прототип и полная версия.
 
